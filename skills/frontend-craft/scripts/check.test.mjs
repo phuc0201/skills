@@ -59,6 +59,8 @@ test("only approved shadows pass, and rings are not depth", () => {
   assert.equal(errors("a.tsx", '<p className="shadow-[0_20px_60px_var(--x)]" />').length, 1);
   assert.equal(errors("a.css", "a { box-shadow: 0 9px 9px var(--x); }").length, 1);
   assert.deepEqual(errors("a.css", "a { box-shadow: 0 0 0 3px var(--focus); }"), []);
+  assert.deepEqual(errors("a.css", "a { box-shadow: inset 4px 0 0 var(--accent); }"), []);
+  assert.equal(errors("a.css", "a { box-shadow: inset 0 2px 6px var(--x); }").length, 1);
   assert.deepEqual(errors("a.tsx", '<p className="shadow-none" />'), []);
 });
 

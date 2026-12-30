@@ -46,8 +46,8 @@ const normFont = (v) => v.toLowerCase().replace(/ variable$/, "");
 const normColor = (v) => v.toLowerCase().replace(/[\s_]+/g, "");
 
 function isRing(shadow) {
-  // "0 0 0 3px color" is a focus ring or outline, not depth.
-  return normShadow(shadow).split(/,(?![^(]*\))/).every((part) => /^(inset )?0 0 0 /.test(part));
+  // "0 0 0 3px color" is a focus ring and "inset 4px 0 0 color" is a line; neither is depth.
+  return normShadow(shadow).split(/,(?![^(]*\))/).every((part) => /^((inset )?0 0 0 |inset \S+ \S+ 0 )/.test(part));
 }
 
 export function contrast(a, b) {
