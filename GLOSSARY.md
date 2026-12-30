@@ -1,0 +1,49 @@
+# Personal Skills
+
+Skills the owner builds for their own agents. The first one guides agents to produce frontend work that suits its project, in both design and code.
+
+## Language
+
+**Design Direction**:
+A coherent set of visual choices (style, palette, type, corners, depth) justified by one project's idea and audience.
+_Avoid_: Theme, style, look
+
+**Approval Stop**:
+The point where the agent waits for the user to choose a **Design Direction** before writing production code.
+_Avoid_: Checkpoint, review, gate
+
+**AI Tell**:
+A visual choice made by default rather than for the project, which makes the result recognisable as generated.
+_Avoid_: AI look, AI-ish, generic design
+
+**New Project**:
+A project with no established design or code conventions, so both are derived from the user's needs.
+_Avoid_: Greenfield
+
+**Existing Project**:
+A project whose established design and code conventions the agent follows.
+_Avoid_: Legacy, brownfield, old project
+
+**Direction Preview**:
+A single viewable page showing the candidate **Design Directions** side by side, each drawn on the same real screen and content of the project.
+_Avoid_: Mockup, demo, prototype
+
+**Corner**:
+The part of a **Design Direction** that says how rounded elements are: square, slight, soft, or full.
+_Avoid_: Border, radius style
+
+**Depth**:
+The part of a **Design Direction** that says how layers are separated: flat, outlined, tonal, or shadowed.
+_Avoid_: Shadow, elevation
+
+**Interface Type**:
+The kind of screen being designed (marketing, data-heavy app, commerce, reading, mobile), independent of the project's industry.
+_Avoid_: Category, domain, field
+
+**Architecture Tier**:
+How much code structure a project warrants (small, medium, large), given its size now and the growth the user expects.
+_Avoid_: Architecture level, project size
+
+**Reference**:
+An existing design, found by the agent or supplied by the user, from which principles are drawn but never copied.
+_Avoid_: Inspiration, template, sample
