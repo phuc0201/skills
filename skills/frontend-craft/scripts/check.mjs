@@ -42,6 +42,7 @@ export function toPx(value) {
 }
 
 const normShadow = (v) => v.toLowerCase().replace(/_/g, " ").replace(/\s*,\s*/g, ",").replace(/\s+/g, " ").replace(/\b0px\b/g, "0").trim();
+const normFont = (v) => v.toLowerCase().replace(/ variable$/, "");
 const normColor = (v) => v.toLowerCase().replace(/[\s_]+/g, "");
 
 function isRing(shadow) {
@@ -157,6 +158,8 @@ export function scan(file, text, tokens = { radius: {}, shadow: {}, color: {} })
     // Fonts: only the first family counts, the rest are fallbacks
     const fonts = [...line.matchAll(/(?:font-family|--font-[\w-]+|fontFamily\w*)\s*:\s*([^;}]+)/g)].map((m) => m[1].trim().replace(/^[[`"']+/, "").split(/[,"'`\]]/)[0].trim());
     for (const m of line.matchAll(/[?&]family=([^&"':;)]+)/g)) fonts.push(decodeURIComponent(m[1]).replace(/\+/g, " "));
+    for (const m of line.matchAll(/(?:^|[\s;{])font\s*:\s*[^;}"']*\d[^;}"']*["']([^"']+)["']/g)) fonts.push(m[1]);
+    for (const m of line.matchAll(/["']@fontsource(?:-variable)?\/([\w-]+)/g)) fonts.push(m[1].replace(/-/g, " "));
     const next = line.match(/import\s*\{([^}]+)\}\s*from\s*["']next\/font\/google["']/);
     if (next) fonts.push(...next[1].split(",").map((s) => s.trim().split(/\s+as\s+/)[0].replace(/_/g, " ")));
     for (const f of fonts) if (/^[A-Za-z][\w -]*$/.test(f) && !GENERIC.test(f)) add("font", f, f);
@@ -235,7 +238,7 @@ export function judge(item, design, isTokenFile) {
     return `shadow ${shown} is outside the approved depth (${design.depth ?? "see DESIGN.md"})`;
   }
   if (type === "font") {
-    if (design.fonts.some((f) => f.toLowerCase() === value.toLowerCase())) return null;
+    if (design.fonts.some((f) => normFont(f) === normFont(value))) return null;
     return `font "${shown}" is not in DESIGN.md`;
   }
   return null;

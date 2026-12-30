@@ -80,6 +80,13 @@ test("undeclared fonts are errors, fallbacks and variables are not", () => {
   assert.equal(errors("a.html", '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400">').length, 1);
 });
 
+test("fonts are found in the shorthand and in font packages", () => {
+  assert.equal(errors("a.css", 'a { font: 700 1rem/1.5 "Inter", sans-serif; }').length, 1);
+  assert.equal(errors("a.tsx", 'import "@fontsource-variable/phudu";').length, 1);
+  assert.deepEqual(errors("a.tsx", 'import "@fontsource/be-vietnam-pro/400.css";'), []);
+  assert.deepEqual(errors("a.css", 'a { font-family: "Be Vietnam Pro Variable"; }\nb { font: 400 1rem var(--body); }'), []);
+});
+
 test("contrast matches WCAG", () => {
   assert.equal(contrast("#000", "#ffffff").toFixed(0), "21");
   assert.equal(contrast("#767676", "#ffffff") >= 4.5, true);
