@@ -20,6 +20,7 @@ Vietnamese stacks two marks on one letter (ế, ỗ, ậ), so it needs more vert
 - body line height 1.6 to 1.75; headings 1.2 to 1.35, where English could take 1.0
 - capitals carry marks above the cap line (Ế, Ỗ): check they are not clipped by `overflow: hidden` or touching the line above
 - load the `vietnamese` subset; keep letter spacing at 0 or barely negative
+- look closely for signs of weak Vietnamese: marks fainter than their letters, a mark touching the capital under it, uneven horns in "ươ", a word-sized gap in "ƯT", a hairline bar on "đ" ([Vietnamese Typography](https://www.vietnamesetypography.com/design-challenges/)); bold weights fail first
 - judge headings on words such as "Nguyễn", "Đường", "ĐẶC BIỆT", "nghiêng"
 
 **Other scripts**: Chinese, Japanese, Korean, Thai, Arabic and Hindi each need a font designed for that script, their own line height, and no italics or letter spacing borrowed from Latin. Arabic and Hebrew also mirror the layout: use logical properties (`margin-inline-start`).
@@ -28,6 +29,9 @@ Several languages on one product: test with the longest one, set `lang` on `<htm
 
 ## Choose with a reason
 
+- **The first pairing that comes to mind is a habit**, as with color. For Vietnamese it tends to be Phudu with Be Vietnam Pro, or Alegreya Sans. Write it down, set it aside, and find the voice first: how would this subject's own lettering look on its sign, packet, form or book? Say it in words ("a stamped kiln mark", "a patient handwritten letter", "a road sign"), then set the real headline in four fonts that fit those words and compare them as an image.
+- Across the three directions, no headline font repeats.
+- Capitals throughout suit signs and short labels. A calm or careful voice wants sentence case.
 - Pick by what the text does here: long reading, dense tables, short loud statements. Then by the subject's own voice.
 - One family is often enough. Two must differ clearly in kind. A third needs a job nobody else can do.
 - Inter, Roboto, Montserrat and the system font are choices too, right for dense tools. Taking them without a reason is an AI tell, and so is swapping them for this year's fashionable grotesque.

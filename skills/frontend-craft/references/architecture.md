@@ -54,4 +54,4 @@ Splitting too far also hurts: a 15-line component used once, props passed throug
 ## State and dependencies
 
 - Keep state in the closest place that works: component, then URL (filters, tabs, page), then feature, then global. Server data belongs to the framework's loader or a query library, not copied into a global store.
-- Add a library when it saves more than it costs, and say why. Check what the project already has first.
+- Add a library when it saves more than it costs, and say why. Check what the project already has first. For UI and motion, see [libraries.md](libraries.md).

@@ -13,17 +13,22 @@
 
 | Part | Choice | Why |
 | --- | --- | --- |
+| Energy | <quiet, warm or vivid> | |
 | Layout | | |
 | Type | | |
 | Palette | <role: value, for each color, and proportions> | |
 | Corners | <square, slight, soft or full; where each radius is used> | |
 | Depth | <flat, outlined, tonal or shadowed; where each shadow is used> | |
 | Imagery | | |
-| Motion | | |
+| Widths | <what each main section becomes on phone, tablet and desktop> | |
+| Motion | <still, functional, expressive or immersive, per area; each moment: trigger, what it tells, duration> | |
 
 ## Code
 
+<!-- In template mode, write only how the files are divided. -->
+
 **Tier**: <small, medium or large, and the growth it allows for>
+**Libraries**: <UI parts, motion, charts; what each is for, or "none">
 **Pattern**: <where a new page, component and request go; how styles are written>
 
 ## References

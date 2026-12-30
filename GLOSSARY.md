@@ -47,3 +47,19 @@ _Avoid_: Architecture level, project size
 **Reference**:
 An existing design, found by the agent or supplied by the user, from which principles are drawn but never copied.
 _Avoid_: Inspiration, template, sample
+
+**Energy**:
+The part of a **Design Direction** that says how loud its color, contrast and imagery are: quiet, warm, or vivid.
+_Avoid_: Mood, vibe, boldness
+
+**Brief**:
+What must be known before designing: purpose, users, main task, content, languages, feeling, brand, and growth. Each part is clear or open.
+_Avoid_: Requirements, spec, input
+
+**Width Plan**:
+The part of a **Design Direction** that says what each section becomes on phone, tablet and desktop.
+_Avoid_: Breakpoints, mobile version, responsive rules
+
+**Motion Level**:
+The part of a **Design Direction** that says how much of the experience movement carries: still, functional, expressive, or immersive.
+_Avoid_: Animation amount, effects, animation style
