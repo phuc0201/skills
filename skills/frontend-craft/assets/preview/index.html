@@ -36,7 +36,7 @@
     { file: "b.html", name: "B. Name", colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "" } },
     { file: "c.html", name: "C. Name", colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "" } },
   ];
-  const HEIGHT = { 1280: 1700, 390: 1500 }; // visible height of each screen, in its own pixels
+  const HEIGHT = { 1280: 1700, 390: 1500 }; // TODO visible height in the screen's own pixels: about 800 for a full-height app, the shortest page's height for a scrolling page
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const state = { show: -1, width: 1280 };
   const main = document.querySelector("main");

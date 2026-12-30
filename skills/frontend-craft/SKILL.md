@@ -24,7 +24,7 @@ Read the request, the repo, and `DESIGN.md` at the project root.
 - **Yes**: follow [references/existing-project.md](references/existing-project.md) to package the style, then step 5.
 - **No**: step 2.
 
-If the user is not there to answer, keep the current style, package it, and say so.
+**When the user cannot reply** (automated or background run): take your own recommendation at every question and at the approval stop, keep the preview for them, and say in the report what you decided for them.
 
 ## 2. Ask one round
 
@@ -45,7 +45,7 @@ One message, five questions at most, each with your recommended answer so "ok" i
 
 ## 4. Preview, then stop for approval
 
-People choose by seeing. Copy [assets/preview/](assets/preview/) to `.design-preview/` in the project and fill it: `index.html` shows `a.html`, `b.html` and `c.html` side by side, all drawing the **same real screen with the same real content**. Look at each one yourself and fix what is broken before showing it.
+People choose by seeing. Copy [assets/preview/](assets/preview/) to `.design-preview/` in the project, add that folder to `.gitignore`, and fill it: `index.html` shows `a.html`, `b.html` and `c.html` side by side, all drawing the **same real screen with the same real content**. Look at each one yourself and fix what is broken before showing it.
 
 Send the user:
 
@@ -60,13 +60,14 @@ Tell them they can mix ("A with B's colors") and change corners or depth on thei
 - They cannot decide: ask what they like and dislike in each, and build one merged version.
 - They say "you choose": take your recommendation.
 
-Once chosen, write `DESIGN.md` from [assets/DESIGN.template.md](assets/DESIGN.template.md), and delete `.design-preview/`.
+Once chosen, write `DESIGN.md` from [assets/DESIGN.template.md](assets/DESIGN.template.md), its prose in the user's language, and delete `.design-preview/` unless the user has yet to see it.
 
 ## 5. Build
 
 1. Put the tokens in place first: colors, type scale, radii, shadows, spacing, in the form the stack uses. Component libraries get themed through their own theme API from the same tokens, so none of their stock look remains.
 2. Lay out files by the tier in `DESIGN.md`, or by the existing project's own pattern. Read [references/architecture.md](references/architecture.md) before creating the first file.
-3. Build every state the screen can reach: loading, empty, error, long text, narrow screen, keyboard focus.
+3. Build every state the screen can reach: loading, empty, error, long text, narrow screen, keyboard focus. Trigger each one and look at it.
+4. Facts only the owner knows (fees, delivery times, policies, contact details) stay visibly marked, in the user's language, in one content file. List them in the report as things to fill in before launch.
 
 In an existing project, change only what the request covers. Report other problems you notice instead of fixing them.
 
@@ -74,8 +75,8 @@ In an existing project, change only what the request covers. Report other proble
 
 Done means all three hold:
 
-1. **The checker has no errors.** `node <this skill>/scripts/check.mjs --root <project>` checks files changed since the last commit (`--help` for other scopes). Fix errors in the code. `DESIGN.md` changes only when the user approves a new choice. Judge each warning: split a file because it has two responsibilities, not to reach a line count. For stacks it cannot scan (Flutter, native), check the same rules by reading.
+1. **The checker has no errors.** `node <this skill>/scripts/check.mjs --root <project>` checks lines changed since the last commit (`--help` for other scopes). Fix errors in the code. `DESIGN.md` changes only when the user approves a new choice. Judge each warning: split a file because it has two responsibilities, not to reach a line count. For stacks it cannot scan (Flutter, native), check the same rules by reading.
 2. **You have looked at it.** Take screenshots at 375px and 1440px and go through the critique in [references/direction.md](references/direction.md). With no browser available, say plainly that the result has not been checked by eye.
-3. **The project's own build, lint and tests pass.**
+3. **The project's own build, lint and tests pass**, or fail only where they failed before you started.
 
 Report what was built, what was checked, and any warnings you left and why.

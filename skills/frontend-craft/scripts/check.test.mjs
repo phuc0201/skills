@@ -28,6 +28,10 @@ test("things that look like colors are not", () => {
   assert.deepEqual(errors("a.css", "a { color: rgb(var(--ink)); }"), []);
 });
 
+test("theme-color may hold a literal", () => {
+  assert.deepEqual(errors("a.html", '<meta name="theme-color" content="#10302e">'), []);
+});
+
 test("listed colors and craft-ignore are exempt", () => {
   assert.deepEqual(errors("a.css", "a { color: #1877F2; }", { ...design, colors: ["#1877f2"] }), []);
   assert.deepEqual(errors("a.css", "/* craft-ignore: brand */\na { color: #1877F2; }"), []);
@@ -114,7 +118,7 @@ test("command line: exit codes and changed-file scope", (t) => {
   const run = (...a) => spawnSync(process.execPath, [SCRIPT, "--root", root, "--offline", ...a], { encoding: "utf8" });
   const git = (...a) => execFileSync("git", ["-C", root, "-c", "user.name=t", "-c", "user.email=t@t", ...a], { stdio: "ignore" });
   mkdirSync(join(root, "src"));
-  writeFileSync(join(root, "src/old.css"), "a { color: #ff0000; }");
+  writeFileSync(join(root, "src/old.css"), "a { color: #ff0000; }\n");
   writeFileSync(join(root, "src/tokens.css"), ":root { --ink: #111111; }");
   assert.equal(run("--all").status, 2, "no DESIGN.md");
   assert.equal(run("--inventory").status, 0, "inventory needs no DESIGN.md");
@@ -130,4 +134,13 @@ test("command line: exit codes and changed-file scope", (t) => {
   assert.equal(all.status, 1);
   assert.match(all.stdout, /old\.css:1/);
   assert.equal(run("src/none.css").status, 2);
+  writeFileSync(join(root, "src/old.css"), "a { color: #ff0000; }\nb { color: #00ff00; }\n");
+  mkdirSync(join(root, ".design-preview"));
+  writeFileSync(join(root, ".design-preview/a.html"), '<p style="color: #0000ff">x</p>');
+  const edited = run();
+  assert.equal(edited.status, 1);
+  assert.match(edited.stdout, /#00ff00/);
+  assert.doesNotMatch(edited.stdout, /design-preview/, "the preview is not production code");
+  writeFileSync(join(root, "src/old.css"), "a { color: #ff0000; }\nb { color: var(--ink); }\n");
+  assert.equal(run().status, 0, "old drift is not blamed on the edit");
 });

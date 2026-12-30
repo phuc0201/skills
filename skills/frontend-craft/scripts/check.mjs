@@ -7,8 +7,8 @@ import { pathToFileURL } from "node:url";
 
 const HELP = `Usage: node check.mjs [options] [files...]
 
-  (no files)      check files changed since HEAD, plus untracked files
-  --since <ref>   check files changed since <ref>, plus untracked files
+  (no files)      check lines changed since HEAD, plus untracked files
+  --since <ref>   check lines changed since <ref>, plus untracked files
   --all           check the whole project
   --inventory     count the colors, radii, shadows and fonts in use; needs no DESIGN.md
   --root <dir>    project folder (default: current folder)
@@ -22,6 +22,7 @@ const STYLE = new Set([".css", ".scss", ".sass", ".less", ".pcss"]);
 const MARKUP = new Set([".jsx", ".tsx", ".vue", ".svelte", ".html", ".astro"]);
 const SCRIPT = new Set([".js", ".ts", ".mjs"]);
 const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", "coverage", "public", "vendor"]);
+const hidden = (path) => path.split(/[\\/]/).some((p) => p.startsWith(".") && p !== "." && p !== "..");
 const scannable = (f) => [STYLE, MARKUP, SCRIPT].some((s) => s.has(extname(f))) && !/\.(test|spec|config|d)\.[a-z]+$|\.min\./.test(f);
 
 const TW_RADII = { none: 0, xs: 2, sm: 4, "": 4, md: 6, lg: 8, xl: 12, "2xl": 16, "3xl": 24, "4xl": 32, full: 9999 };
@@ -126,7 +127,8 @@ export function scan(file, text, tokens = { radius: {}, shadow: {}, color: {} })
       if (!seen.has(key)) { seen.add(key); found.push({ type, value: String(value), shown, line: i + 1 }); }
     };
 
-    // Colors
+    // Colors. Browsers accept only a literal in theme-color.
+    if (/theme-color/.test(line)) return;
     for (const m of line.matchAll(/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi)) {
       const before = line.slice(0, m.index);
       if (/(href|to|id|xlinkHref|xlink:href)=["'{`]*[^"'`]*$|url\(["']?$|&$/i.test(before)) continue;
@@ -253,7 +255,7 @@ async function checkFonts(design, offline) {
     if (offline) return warnings.push(`font "${font}": language support not verified (offline)`);
     let css;
     try {
-      const res = await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(font)}`, {
+      const res = await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(font.replace(/ Variable$/, ""))}`, {
         headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36" },
         signal: AbortSignal.timeout(8000),
       });
@@ -287,7 +289,17 @@ function changedFiles(root, ref) {
   let tracked;
   try { tracked = git("diff", "-z", "--name-only", "--relative", "--diff-filter=d", ref); }
   catch (e) { if (ref !== "HEAD") throw e; tracked = git("ls-files", "-z"); } // no commits yet
-  return [...new Set([...tracked, ...untracked])].map((f) => join(root, f));
+  return [...new Set([...tracked, ...untracked])].filter((f) => !hidden(f)).map((f) => join(root, f));
+}
+
+// Line numbers added or edited since ref; null when the whole file is new.
+function changedLines(root, ref, file) {
+  const git = (...a) => execFileSync("git", ["-C", root, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  try { git("cat-file", "-e", `${ref}:./${relative(root, file).split(sep).join("/")}`); } catch { return null; }
+  const lines = new Set();
+  for (const m of git("diff", "-U0", "--no-color", "--no-ext-diff", ref, "--", file).matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm))
+    for (let i = 0; i < Number(m[2] ?? 1); i++) lines.add(Number(m[1]) + i);
+  return lines;
 }
 
 function inventory(files, root) {
@@ -321,14 +333,14 @@ async function main(argv) {
   if (opt.help) { console.log(HELP); return 0; }
   const root = resolve(opt.root ?? ".");
 
-  let files;
+  let files, byLine = false;
   if (opt.files.length) {
     files = opt.files.map((f) => resolve(root, f));
     const absent = files.filter((f) => !existsSync(f) || !statSync(f).isFile());
     if (absent.length) throw new Error(`not a file: ${absent.join(", ")}`);
   } else if (opt.all || opt.inventory) files = walk(root);
   else {
-    try { files = changedFiles(root, opt.since ?? "HEAD"); }
+    try { files = changedFiles(root, opt.since ?? "HEAD"); byLine = true; }
     catch { throw new Error("cannot list changed files with git; name the files or pass --all"); }
   }
   const targets = files.filter((f) => scannable(f));
@@ -355,7 +367,9 @@ async function main(argv) {
 
   for (const f of targets) {
     const text = readFileSync(f, "utf8"), name = relative(root, f);
+    const touched = byLine ? changedLines(root, opt.since ?? "HEAD", f) : null;
     for (const item of scan(name, text, tokens)) {
+      if (touched && !touched.has(item.line)) continue;
       const message = judge(item, design, tokenPaths.includes(f));
       if (message) errors.push(`${name}:${item.line}  ${message}`);
     }

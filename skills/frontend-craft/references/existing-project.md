@@ -2,7 +2,7 @@
 
 Goal: a `DESIGN.md` that describes how the project **already** looks, so new screens match. Describe, do not improve.
 
-1. **Measure.** `node <this skill>/scripts/check.mjs --root <project> --inventory` counts the colors, radii, shadows and fonts in use. Read the token sources too: CSS variables, Tailwind theme, component library theme.
+1. **Measure.** Note which lint and test failures exist already. `node <this skill>/scripts/check.mjs --root <project> --inventory` counts the colors, radii, shadows and fonts in use. Read the token sources too: CSS variables, Tailwind theme, component library theme.
 2. **Look.** Run the app and screenshot two or three main screens. Counts say what is common; the screens say what matters. If it cannot run, read the main pages' code and say so.
 3. **Separate style from drift.** The style is what recurs across files on main screens. Drift is the one-off: a ninth radius, a single odd shadow, demo leftovers. When two values compete for one role, take the one on the more important screens.
 4. **Read the code pattern**: folders, naming, data fetching, state, how styles are written. Open two recent, typical features and describe what they do.
