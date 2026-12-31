@@ -10,7 +10,8 @@ const HELP = `Usage:
 search  saves numbered previews and sheet.html in <dir>/.candidates/<search>/
 get     saves <dir>/<file-name>.jpg (or .png) and adds it to <dir>/CREDITS.md
 
-commons (default) has places, objects and craft. openverse adds studio-style stock photos,
+commons (default) has places, objects and craft; military photos are left out unless you ask for them.
+Add a photographer's name to the words to get more from the same series. openverse adds studio-style stock photos,
 but allows about 10 new searches a day without an account. Repeating a search is free: it is cached.
 All results allow commercial use and editing. Exit codes: 0 done, 1 failed, 2 wrong usage.`;
 
@@ -38,6 +39,13 @@ async function request(url, tries = 4) {
 
 export function shapeOf(w, h) { const r = w / h; return r > 1.15 ? "wide" : r < 0.87 ? "tall" : "square"; }
 
+// Armed forces publish so many photos that they bury ordinary clinics, kitchens and schools.
+const FORCES = ["army", "navy", "military", "airmen", "sailor", "marines", "force"];
+export function commonsQuery(words) {
+  const asked = words.toLowerCase().split(/\s+/).some((w) => FORCES.includes(w) || /^(soldier|war|warship|marine)s?$/.test(w));
+  return `${words}${asked ? "" : FORCES.map((w) => ` -${w}`).join("")} filetype:bitmap`;
+}
+
 export function fromCommons(json) {
   return Object.values(json.query?.pages ?? {}).sort((a, b) => a.index - b.index).flatMap((p) => {
     const i = p.imageinfo?.[0], m = i?.extmetadata ?? {}, license = m.LicenseShortName?.value ?? "";
@@ -64,7 +72,7 @@ async function search(words, { source = "commons", count = 12, shape, dir }) {
     } else if (source === "commons") {
       // The REST search stays up when the action API's search reports "too busy".
       const wiki = "https://commons.wikimedia.org/w";
-      const hits = (await (await request(`${wiki}/rest.php/v1/search/page?${new URLSearchParams({ q: `${words} filetype:bitmap`, limit: "50" })}`)).json()).pages ?? [];
+      const hits = (await (await request(`${wiki}/rest.php/v1/search/page?${new URLSearchParams({ q: commonsQuery(words), limit: "50" })}`)).json()).pages ?? [];
       if (!hits.length) throw new Error("no photos found; try fewer or more general English words");
       const p = new URLSearchParams({ action: "query", format: "json", pageids: hits.map((h) => h.id).join("|"), prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "500" });
       const json = await (await request(`${wiki}/api.php?${p}`)).json();
@@ -85,7 +93,7 @@ async function search(words, { source = "commons", count = 12, shape, dir }) {
     writeFileSync(listFile, JSON.stringify(list, null, 1));
     writeFileSync(join(folder, "sheet.html"), `<!doctype html><meta charset="utf-8"><style>body{margin:12px;font:15px system-ui;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0}img{width:100%;height:230px;object-fit:contain;background:#ddd}</style>${list.map((r, i) => (r.broken ? "" : `<figure><img src="${i + 1}.jpg"><figcaption><b>${i + 1}</b> ${r.width}x${r.height}</figcaption></figure>`)).join("")}`);
   }
-  console.log(list.map((r, i) => (r.broken ? null : `${name}/${i + 1}  ${r.width}x${r.height}  ${r.license}  ${r.title.slice(0, 70)}`)).filter(Boolean).join("\n"));
+  console.log(list.map((r, i) => (r.broken ? null : `${name}/${i + 1}  ${r.width}x${r.height}  ${r.license}  ${r.title.slice(0, 70)}  by ${r.author.slice(0, 40)}`)).filter(Boolean).join("\n"));
   console.log(`\nLook before choosing: ${join(folder, "sheet.html")}`);
 }
 

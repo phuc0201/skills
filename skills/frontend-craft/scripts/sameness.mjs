@@ -9,7 +9,7 @@ import { connect, findBrowser, settle } from "./shots.mjs";
 
 const HELP = `Usage: node sameness.mjs <url|file> [<url|file> ...]
 
-One page: counts grounds, repeated section openings, size contrast, small text and reused pictures.
+One page: counts grounds, repeated section openings, size contrast, small text, and missing, broken and reused pictures.
 Several pages: also compares where they put the same words, to tell directions from recolors.
 For pages that must win someone over; tools and dashboards are meant to be even.
 Each "look" is a question to settle by eye. Exit codes: 0 nothing found, 1 something found, 2 could not run.
@@ -51,9 +51,14 @@ function read() {
     for (let p = inner ?? el; p; p = p.parentElement) { const c = rgba(getComputedStyle(p).backgroundColor); if (c[3] > 200) return c.slice(0, 3); }
     return [255, 255, 255];
   };
+  // Photographs and other picture files, not drawings made in the page.
+  const pictured = (el) => [el, ...el.querySelectorAll("*")].some((c) => {
+    if (!seen(c) || c.offsetWidth < 160 || c.offsetWidth * c.offsetHeight < 30000) return false;
+    return c.matches("img") ? c.naturalWidth > 0 : c.matches("video") || /url\(/.test(getComputedStyle(c).backgroundImage);
+  });
   const sections = parts.map((el) => {
     const heading = [...el.querySelectorAll("h1, h2, h3")].find(seen), style = heading && getComputedStyle(heading);
-    return { name: heading ? words(heading).slice(0, 40) : el.id || el.className || el.tagName.toLowerCase(), ground: ground(el), h: box(el).h,
+    return { name: heading ? words(heading).slice(0, 40) : el.id || el.className || el.tagName.toLowerCase(), ground: ground(el), pictured: pictured(el), h: box(el).h,
       opening: heading && { x: box(heading).x, size: parseFloat(style.fontSize), align: style.textAlign, down: (box(heading).y - box(el).y) } };
   });
 
@@ -65,18 +70,19 @@ function read() {
   }
   const pictures = {};
   for (const img of document.images) if (seen(img) && img.offsetWidth > 40) pictures[img.currentSrc || img.src] = (pictures[img.currentSrc || img.src] ?? 0) + 1;
+  const broken = [...document.images].filter((img) => img.complete && !img.naturalWidth && img.getAttribute("src")).map((img) => img.src);
   const places = {};
   for (const el of root.querySelectorAll("h1, h2, h3, h4, p, a, button, li, dt, dd, td, th")) {
     if (!seen(el) || el.querySelector("h1, h2, h3, h4, p, a, button, li")) continue;
     const key = words(el);
     if (key.length > 2 && !(key in places)) places[key] = { x: box(el).x, size: parseFloat(getComputedStyle(el).fontSize) };
   }
-  return { sections, sizes, pictures, places };
+  return { sections, sizes, pictures, broken, places };
 }
 
 const far = (a, b) => (a === "picture" || b === "picture" ? a !== b : Math.hypot(...a.map((v, i) => v - b[i])) > 24);
 
-export function judgePage({ sections, sizes, pictures }) {
+export function judgePage({ sections, sizes, pictures, broken = [] }) {
   const looks = [];
   const grounds = sections.reduce((all, s) => (all.every((g) => far(g, s.ground)) ? [...all, s.ground] : all), []);
   if (sections.length >= 4 && grounds.length < 3) looks.push(`${sections.length} sections on ${grounds.length === 1 ? "one ground" : "two grounds"}: give the page high points with a deep, tinted or picture ground`);
@@ -95,6 +101,12 @@ export function judgePage({ sections, sizes, pictures }) {
     const small = entries.filter(([s]) => s < 15).reduce((s, [, n]) => s + n, 0) / total;
     if (small > 0.35) looks.push(`${Math.round(small * 100)}% of the text is under 15px: small gray text makes a page look thin`);
   }
+  const withPicture = sections.filter((s) => s.pictured).length;
+  let bare = [], longestBare = [];
+  for (const s of sections) { bare = s.pictured ? [] : [...bare, s.name]; if (bare.length > longestBare.length) longestBare = bare; }
+  if (sections.length >= 3 && (withPicture < sections.length / 2 || longestBare.length > 2))
+    looks.push(`${withPicture} of ${sections.length} sections have a photo; none in ${longestBare.map((n) => `"${n}"`).join(", ")}: go back to the shot list, unless the subject has nothing to photograph`);
+  for (const src of broken) looks.push(`picture does not load: ${src.split("/").pop().slice(0, 60)}`);
   for (const [src, n] of Object.entries(pictures)) if (n > 1) looks.push(`picture used ${n} times: ${src.split("/").pop().slice(0, 60)}`);
   return looks;
 }

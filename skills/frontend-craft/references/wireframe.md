@@ -57,7 +57,7 @@ Open `wireframe.html`: phone, tablet and desktop side by side. Capture it once w
 
 ## Ask
 
-Send the path and a screenshot, then in the user's language: the order of sections with the question each answers, what the phone does differently, what you left out and why, and any structural choice that is theirs. Say that color, type, pictures and the exact composition of the first screen and centerpiece come next, so they judge what is there, in what order, and how the task runs.
+Send the path and a screenshot, then in the user's language: the order of sections with the question each answers, what the phone does differently, what you left out and why, and any structural choice that is theirs. Name the pictures it needs, section by section, and ask which of them they have. Say that color, type, the choice of pictures and the exact composition of the first screen and centerpiece come next, so they judge what is there, in what order, and how the task runs.
 
 **Then stop.** Change the wireframe until they accept it. A request about color or style at this point is noted for the next step, not drawn.
 

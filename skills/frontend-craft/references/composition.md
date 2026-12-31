@@ -11,7 +11,7 @@ A direction is not ready to show until it has all six:
 3. **At least three clearly different grounds** down the page: light, a deep or strong one, a tint, a full-width picture. Neighbours differ, and the change follows the change of subject. White next to `#f8f9fa` is one ground.
 4. **No two neighbouring sections with the same build**, and no way of opening a section used more than twice.
 5. **Real contrast of size**: the largest text at least 3.5 times the body on desktop and about 2.2 times on phones; one picture or figure that is far larger than the others.
-6. **Every picture used once**, each showing something the text cannot.
+6. **Pictures all the way down, not only at the top.** When the subject is a place, a product, food, a treatment or people, at least half of the sections carry a photograph, never more than two sections in a row go without, and one below the first screen is large. That is usually 5 to 8 photographs on a full page and at least 3 in a preview. Each is used once and shows something the text cannot. The centerpiece and drawings come on top of this count. Get them by the shot list in [photos.md](photos.md).
 
 **Quiet is not plain.** A calm page has fewer, larger, better things: one generous photograph, big readable type, deep color over a whole section, room around it. Small gray text on white with thin lines is not calm, it is unfinished.
 
@@ -62,13 +62,13 @@ When the user wants a banner:
 
 ## With little material
 
-Few photos is a reason for a different design, not for repeating one. Go with type, color, drawing and the centerpiece. A photo of equipment does not stand in for a map, and a product cut out on white does not sit beside a warm photograph.
+First make sure it really is little: "the user sent no photos" is not, and neither is one search without luck. Work through the shot list in [photos.md](photos.md). Only when the subject has nothing to photograph (software, advice, writing), or the user wants no photographs, does the page go with type, color, drawing and the centerpiece; say so when you show it. A photo of equipment does not stand in for a map, and a product cut out on white does not sit beside a warm photograph.
 
 ## Review: the first version is a draft
 
 Do this on screenshots, after the preview and again after the build:
 
-1. `node <this skill>/scripts/sameness.mjs <page>` counts grounds, repeated openings, size contrast and reused pictures. Settle each finding.
+1. `node <this skill>/scripts/sameness.mjs <page>` counts grounds, repeated openings, size contrast, and missing, broken and reused pictures. Settle each finding.
 2. Shrink the full page to 300px wide. Can you name each section by its shape? Is there a high point?
 3. Name the **three weakest sections**. Rebuild each with another build from above, then compare old and new side by side.
 4. Cover the logo: what would make someone remember this page tomorrow? If the answer is a color or a font, the centerpiece is missing.

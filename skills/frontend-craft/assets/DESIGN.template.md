@@ -20,7 +20,7 @@
 | Palette | <role: value, for each color, and proportions> | |
 | Corners | <square, slight, soft or full; where each radius is used> | |
 | Depth | <flat, outlined, tonal or shadowed; where each shadow is used> | |
-| Imagery | | |
+| Imagery | <treatment; then the shot list: section, what the photo shows, file, real or stand-in> | |
 | Widths | <what each main section becomes on phone, tablet and desktop> | |
 | Motion | <still, functional, expressive or immersive, per area; each moment: trigger, what it tells, duration> | |
 
