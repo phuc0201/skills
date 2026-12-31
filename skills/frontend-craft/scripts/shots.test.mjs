@@ -49,3 +49,36 @@ test("reports responsive faults and leaves sound parts alone", (t) => {
   assert.doesNotMatch(desktop, /OVERFLOW|under/);
   assert.ok(existsSync(join(dir, "out", "375.jpg")) && existsSync(join(dir, "out", "1440.jpg")));
 });
+
+test("the sweep finds overflow between the captured widths, and a query reaches the page", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "shots-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const page = join(dir, "page.html");
+  writeFileSync(page, `<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}#mid{height:10px}@media (min-width:820px) and (max-width:900px){#mid{width:1000px}}</style>
+    <div id="mid"></div><p id="long">${"word ".repeat(100)}</p><p id="tiny" style="font-size:10px">small</p>
+    <script>if (location.search === "?look=a") document.body.style.height = "2222px"</script>`);
+  const result = run(`${page}?look=a`, "--out", join(dir, "out"), "--widths", "375,1440", "--sweep");
+  if (/not found|Node\.js 22/.test(result.stderr)) return t.skip(result.stderr);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /1440px  2222px long/);
+  assert.match(result.stdout, /OVERFLOW from 840 to 880px, up to 160px\s+div#mid/);
+  const [phone, desktop] = result.stdout.split("1440px  ");
+  assert.match(phone, /Text under 12px: 1\s+p#tiny/);
+  assert.doesNotMatch(phone, /Lines over/);
+  assert.match(desktop, /Lines over about 100 letters: 1\s+p#long/);
+});
+
+test("a desktop menu left in the phone header is reported, a collapsed one is not", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "shots-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const links = ["One", "Two", "Three", "Four"].map((n) => `<a href="#">${n}</a>`).join(" ");
+  const shoot = (file, nav) => {
+    writeFileSync(join(dir, file), `<!doctype html><meta name="viewport" content="width=device-width"><style>@media (max-width:599px){.hide{display:none}}</style><header><a href="#">Logo</a>${nav}</header>`);
+    return run(join(dir, file), "--out", join(dir, "out"), "--widths", "375,1440");
+  };
+  const row = shoot("row.html", `<nav>${links}</nav>`);
+  if (/not found|Node\.js 22/.test(row.stderr)) return t.skip(row.stderr);
+  assert.match(row.stdout, /Menu not collapsed: 5 links/);
+  assert.equal(row.stdout.match(/Menu not collapsed/g).length, 1, "only on the phone");
+  assert.doesNotMatch(shoot("button.html", `<nav class="hide">${links}</nav><button>Menu</button>`).stdout, /Menu not collapsed/);
+});

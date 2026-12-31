@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Fill DIRECTIONS and the text marked TODO in the user's language. Draw each direction in its own a.html, b.html, c.html. -->
+<!-- Fill DIRECTIONS and the text marked TODO in the user's language. Each direction is a stylesheet, a.css, b.css and c.css, over the approved page.html. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,9 +32,9 @@
 <script>
   const TEXT = { title: "Design directions", all: "Compare all", desktop: "Desktop", phone: "Phone", recommended: "recommended" }; // TODO translate
   const DIRECTIONS = [ // TODO fill; keep the notes short and in plain words
-    { file: "a.html", name: "A. Name", recommended: true, colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "", Motion: "" } },
-    { file: "b.html", name: "B. Name", colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "", Motion: "" } },
-    { file: "c.html", name: "C. Name", colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "", Motion: "" } },
+    { file: "page.html?look=a", name: "A. Name", recommended: true, colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "", Motion: "" } },
+    { file: "page.html?look=b", name: "B. Name", colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "", Motion: "" } },
+    { file: "page.html?look=c", name: "C. Name", colors: ["#ffffff", "#000000"], notes: { Idea: "", Fonts: "", Corners: "", Depth: "", Motion: "" } },
   ];
   const HEIGHT = { 1280: 1700, 390: 1500 }; // TODO visible height in the screen's own pixels: about 800 for a full-height app, the shortest page's height for a scrolling page
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };

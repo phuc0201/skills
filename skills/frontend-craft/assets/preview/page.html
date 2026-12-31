@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- One page for the wireframe and all directions. Opened plain it is the wireframe; with ?look=a it takes a.css instead of wireframe.css.
+     An element with data-only="a" (several: "a b") exists only in those looks; use "wireframe" for the gray one. -->
+<html lang="en"> <!-- TODO language of the content -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TODO</title>
+<link rel="stylesheet" href="layout.css">
+<script>
+  const look = new URLSearchParams(location.search).get("look") || "wireframe";
+  document.documentElement.dataset.look = look;
+  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${look}.css` }));
+  addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-only]").forEach((el) => el.dataset.only.split(" ").includes(look) || el.remove()));
+  addEventListener("load", () => setTimeout(() => parent !== window && parent.postMessage({ height: Math.ceil(document.body.getBoundingClientRect().height) }, "*"), 200));
+</script>
+</head>
+<body>
+<!-- TODO replace everything below with the real structure and the real words -->
+<header class="wrap site-header"><strong>Name</strong>
+  <!-- Phone: a panel opened by the button. Desktop: a row. -->
+  <nav id="menu" popover aria-label="Main"><a href="#one">Link one</a><a href="#two">Link two</a><a href="#three">Link three</a><a href="#four">Link four</a></nav>
+  <a class="button" href="#act">Main action</a>
+  <button class="menu-button" popovertarget="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</header>
+<main>
+  <section class="wrap intro">
+    <div><h1>The claim, in the visitor's words</h1><p>What it is, for whom, and what it costs or gives.</p><a class="button main" href="#act">Main action</a></div>
+    <div class="ph" style="aspect-ratio: 4 / 3">Photo: what it shows and why it helps</div>
+  </section>
+</main>
+</body>
+</html>

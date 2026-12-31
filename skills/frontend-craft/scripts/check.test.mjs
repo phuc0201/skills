@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { contrast, judge, missingCharacters, readDesign, readTokens, scan, structure, toPx } from "./check.mjs";
+import { contrast, judge, missingCharacters, namesIn, notEnglish, readDesign, readTokens, scan, structure, toPx } from "./check.mjs";
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "check.mjs");
 const design = { languages: ["vi"], tokenFiles: [], radii: ["4px", "full"], shadows: ["0 1px 2px rgb(0 0 0 / 0.1)"], depth: "outlined", fonts: ["Be Vietnam Pro"] };
@@ -116,6 +116,19 @@ test("structure warnings: length, crowded files, feature boundaries", () => {
   assert.equal(structure("src/features/cart/a.ts", 'import x from "../orders"; import y from "./api/get";', d).length, 0);
 });
 
+test("Vietnamese names are found with and without accents", () => {
+  for (const n of ["gio-hang", "GioHang", "gioHangItem", "giohang", "trang_chu", "ChiTietSanPham", "giỏ-hàng", "Đơn"]) assert.ok(notEnglish(n), n);
+  for (const n of ["cart", "ProductCard", "phone-frame", "[slug]", "thanks", "the-chat", "useDanger", "nha-khoa.config", "on-accent"]) assert.ok(!notEnglish(n), n);
+});
+
+test("names are read from code, not from text the user sees", () => {
+  const names = (file, text) => namesIn(file, text).map((n) => n.name).filter(notEnglish);
+  assert.deepEqual(names("a.tsx", 'export function GioHang() {\n  const donHang = [];\n  return <a id="gio-hang" className="san-pham p-4" href="/gio-hang">Giỏ hàng</a>;\n}'), ["GioHang", "donHang", "san-pham"]);
+  assert.deepEqual(names("a.css", '.gio-hang { --mau-sac: red; background: url(./san-pham.jpg); }\n.a::before { content: "xem.sản-phẩm"; }'), ["mau-sac", "gio-hang"]);
+  assert.deepEqual(names("a.tsx", 'const title = "Giỏ hàng"; // const gioHang = 1'), []);
+  assert.deepEqual(names("a.tsx", "/* craft-ignore */\nconst gioHang = 1;"), []);
+});
+
 test("a design file without its block, or with a missing list, is refused", () => {
   assert.throws(() => readDesign("# Design"), /json craft/);
   assert.throws(() => readDesign('```json craft\n{"languages":["vi"]}\n```'), /tokenFiles/);
@@ -152,4 +165,13 @@ test("command line: exit codes and changed-file scope", (t) => {
   assert.doesNotMatch(edited.stdout, /design-preview/, "the preview is not production code");
   writeFileSync(join(root, "src/old.css"), "a { color: #ff0000; }\nb { color: var(--ink); }\n");
   assert.equal(run().status, 0, "old drift is not blamed on the edit");
+  mkdirSync(join(root, "src/gio-hang"));
+  writeFileSync(join(root, "src/gio-hang/list.css"), "a { color: var(--ink); }");
+  writeFileSync(join(root, "src/gio-hang/item.css"), "a { color: var(--ink); }");
+  const named = run();
+  assert.equal(named.status, 1);
+  assert.equal(named.stdout.match(/folder name "gio-hang"/g).length, 1, "a folder is reported once");
+  git("add", "."); git("commit", "-qm", "y");
+  writeFileSync(join(root, "src/gio-hang/total.css"), "a { color: var(--ink); }");
+  assert.equal(run().status, 0, "a folder the project already had is left alone");
 });

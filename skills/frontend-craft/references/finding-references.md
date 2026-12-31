@@ -19,7 +19,7 @@ If a site refuses automated access, by robots.txt, an error or a challenge page,
 
 Open and screenshot each with whatever browser tool you have. Without one, read the HTML and CSS and say that you did not see it rendered.
 
-For each, note: link; what it does about your question; **why it works or fails, naming the principle** from [principles.md](principles.md); whether that reason holds for this project's users; what to leave behind. "It looks modern" is not a reason.
+For each, note: link; its ground, leading color and accent, which together give the color range of the field ([color.md](color.md)); what it does about your question; **why it works or fails, naming the principle** from [principles.md](principles.md); whether that reason holds for this project's users; what to leave behind. "It looks modern" is not a reason.
 
 A reference may change your mind: say what it changed. If all it offers is a look, it has taught nothing.
 
