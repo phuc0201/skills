@@ -38,6 +38,25 @@ src/
 
 These are shapes, not names. **Use the framework's own conventions**: the `app/` router and server components in Next, `pages/` and composables in Nuxt, `routes/` and `$lib` in SvelteKit, standalone components and services in Angular, `lib/features/` in Flutter. For plain HTML: separate CSS and JS files, split by section once they grow.
 
+## Names
+
+**English everywhere in code**, also when the product, the user and the conversation are in Vietnamese or another language: folders, files, components, functions, variables, types, CSS classes, tokens, asset files, translation keys. This holds in template mode too.
+
+| Not | But |
+| --- | --- |
+| `features/gio-hang/`, `GioHang.tsx` | `features/cart/`, `Cart.tsx` |
+| `trang-chu.css`, `.nut-chinh` | `home.css`, `.button-main` |
+| `--mau-men-ngoc` | `--color-accent` over `--celadon-600` |
+| `donHang`, `layDanhSach()` | `order`, `listOrders()` |
+
+- Before creating folders, write a short **glossary** of the business terms, one English word for each ("đơn hàng" is `order`, "phiếu nhập" is `goodsReceipt`), and put it under Code in `DESIGN.md`. The same thing then has one name everywhere. A term with no fair translation (`banhChung`, `aoDai`) stays, without accents; list it in `allowedNames`.
+- **Public URLs are content**, so they may be in the user's language for search and sharing (`/gio-hang`). Where the framework makes the URL from the folder, keep the folder English and map the address with its rewrites, route aliases or localised routing. With plain HTML files and no server, use English file names.
+- Name by role, not by look or place: `PriceSummary`, not `BlueBox` or `RightColumn`. Components are nouns, functions verbs, booleans read as yes or no (`isOpen`).
+- Follow the project's letter case; in a new one, the framework's.
+- **An existing project already named in another language**: new folders and names are English. Leave the old ones, mention it once, and rename only if asked.
+
+The checker reports accented names and common Vietnamese words in new code. It knows only some words, so read your own file list once before finishing.
+
 ## Splitting code
 
 Split by **reason to change**:

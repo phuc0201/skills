@@ -9,8 +9,16 @@ A coherent set of visual choices (style, palette, type, corners, depth) justifie
 _Avoid_: Theme, style, look
 
 **Approval Stop**:
-The point where the agent waits for the user to choose a **Design Direction** before writing production code.
+A point where the agent waits for the user before going on. There are two: the **Wireframe** is accepted before any styling, and a **Design Direction** is chosen before production code.
 _Avoid_: Checkpoint, review, gate
+
+**Wireframe**:
+The gray drawing of a screen in its real words, at phone, tablet and desktop width, that settles position, order and content before styling.
+_Avoid_: Mockup, sketch, skeleton, low-fi
+
+**Centerpiece**:
+The section made from the subject's own world that answers the visitor's main doubt and that they can use or read; the signature of a **Design Direction**.
+_Avoid_: Hero, highlight, feature section
 
 **AI Tell**:
 A visual choice made by default rather than for the project, which makes the result recognisable as generated.
@@ -25,7 +33,7 @@ A project whose established design and code conventions the agent follows.
 _Avoid_: Legacy, brownfield, old project
 
 **Direction Preview**:
-A single viewable page showing the candidate **Design Directions** side by side, each drawn on the same real screen and content of the project.
+A single viewable page showing the candidate **Design Directions** side by side, each drawn over the approved **Wireframe** with the same real content.
 _Avoid_: Mockup, demo, prototype
 
 **Corner**:
@@ -57,7 +65,7 @@ What must be known before designing: purpose, users, main task, content, languag
 _Avoid_: Requirements, spec, input
 
 **Width Plan**:
-The part of a **Design Direction** that says what each section becomes on phone, tablet and desktop.
+The part of a **Design Direction** that says what each section becomes on phone, tablet and desktop. It is settled in the **Wireframe**.
 _Avoid_: Breakpoints, mobile version, responsive rules
 
 **Motion Level**:

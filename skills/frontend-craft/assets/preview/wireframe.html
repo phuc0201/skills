@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Shows page.html as a wireframe on phone, tablet and desktop at once. Translate TEXT and fill SECTIONS. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; font: 15px/1.6 system-ui, sans-serif; color: #1b1b1b; background: #e9e9e9; }
+  h1 { font-size: 20px; margin: 0; } h2 { font-size: 15px; margin: 0 0 8px; }
+  p { margin: 4px 0 16px; max-width: 70ch; }
+  ol { margin: 0 0 24px; padding-left: 22px; columns: 320px; }
+  main { display: flex; gap: 20px; align-items: flex-start; }
+  .frame { overflow: hidden; background: #fff; border: 1px solid #aaa; }
+  iframe { display: block; border: 0; transform-origin: 0 0; }
+  @media (max-width: 800px) { main { flex-direction: column; } }
+</style>
+</head>
+<body>
+<h1></h1><p></p><ol></ol><main></main>
+<script>
+  const TEXT = { title: "Wireframe", note: "Judge position, order and content. Color, type and pictures come next.", phone: "Phone", tablet: "Tablet", desktop: "Desktop" }; // TODO translate
+  const SECTIONS = ["Section: the visitor's question it answers"]; // TODO in page order
+  const PAGES = ["page.html"]; // TODO add a second file only when a structural question is open
+  const SCREENS = [["phone", 390], ["tablet", 820], ["desktop", 1280]];
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  document.title = document.querySelector("h1").textContent = TEXT.title;
+  document.querySelector("p").textContent = TEXT.note;
+  document.querySelector("ol").append(...SECTIONS.map((s) => el("li", { textContent: s })));
+
+  const first = document.querySelector("main"), frames = [];
+  PAGES.forEach((page, i) => {
+    const row = i ? el("main") : first;
+    if (i) { row.style.marginTop = "32px"; document.body.append(row); }
+    for (const [name, width] of SCREENS) {
+      const iframe = el("iframe", { src: page, title: `${TEXT[name]} ${page}` }), frame = el("div", { className: "frame" }, iframe);
+      row.append(el("section", {}, el("h2", { textContent: `${TEXT[name]} ${width}px${PAGES.length > 1 ? ` (${page})` : ""}` }), frame));
+      frames.push({ iframe, frame, width, height: 1600 });
+    }
+  });
+  function draw() {
+    const room = first.clientWidth, narrow = innerWidth <= 800, total = SCREENS.reduce((sum, s) => sum + s[1], 0);
+    for (const f of frames) {
+      const scale = Math.min(1, narrow ? room / f.width : (room - 46) / total);
+      f.iframe.style.cssText = `width:${f.width}px;height:${f.height}px;transform:scale(${scale})`;
+      f.frame.style.cssText = `width:${f.width * scale + 2}px;height:${f.height * scale + 2}px`;
+    }
+  }
+  // Each page reports its own length, since a file:// frame cannot be read from here.
+  addEventListener("message", ({ source, data }) => { const f = frames.find((x) => x.iframe.contentWindow === source); if (f && data?.height) { f.height = data.height; draw(); } });
+  addEventListener("resize", draw);
+  draw();
+</script>
+</body>
+</html>

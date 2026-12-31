@@ -14,12 +14,13 @@
 | Part | Choice | Why |
 | --- | --- | --- |
 | Energy | <quiet, warm or vivid> | |
-| Layout | | |
+| Layout | <the approved section order, grid and content width> | |
+| Composition | <the centerpiece and what it does; for each section its build and ground> | |
 | Type | | |
 | Palette | <role: value, for each color, and proportions> | |
 | Corners | <square, slight, soft or full; where each radius is used> | |
 | Depth | <flat, outlined, tonal or shadowed; where each shadow is used> | |
-| Imagery | | |
+| Imagery | <treatment; then the shot list: section, what the photo shows, file, real or stand-in> | |
 | Widths | <what each main section becomes on phone, tablet and desktop> | |
 | Motion | <still, functional, expressive or immersive, per area; each moment: trigger, what it tells, duration> | |
 
@@ -30,6 +31,7 @@
 **Tier**: <small, medium or large, and the growth it allows for>
 **Libraries**: <UI parts, motion, charts; what each is for, or "none">
 **Pattern**: <where a new page, component and request go; how styles are written>
+**Names**: all code names are in English. <business term: English name, for each>
 
 ## References
 
@@ -47,6 +49,7 @@ Read by `frontend-craft/scripts/check.mjs`. Paths are relative to this file's pr
 - `shadows`: exact values, or class names such as `shadow-sm`. Empty means none.
 - `colors`, `palette`: literal colors and stock palette names (`gray`, `red-600`) allowed outside token files.
 - `contrast`: each text and background pair, as opaque hex. `min` is 4.5 unless the text is large (3).
+- `allowedNames`: code names that are not English on purpose, such as `banhChung`.
 - `featureRoot`: folder of features, for medium and large tiers. Remove it otherwise.
 
 ```json craft
@@ -61,6 +64,7 @@ Read by `frontend-craft/scripts/check.mjs`. Paths are relative to this file's pr
   "colors": [],
   "palette": [],
   "contrast": [{ "use": "body text", "fg": "#000000", "bg": "#ffffff", "min": 4.5 }],
+  "allowedNames": [],
   "featureRoot": "src/features",
   "maxLines": 250
 }

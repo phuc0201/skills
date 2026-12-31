@@ -9,7 +9,7 @@ Answer these in writing before choosing anything visual:
 - **What does this subject own?** Its materials, tools, places, documents, printed matter, words. Distinctive form comes from here: a seed company has packets and planting calendars, a logistics firm has waybills and container codes.
 - **What do its competitors all look like?** Decide which conventions users rely on (keep) and which are habit (free to change).
 
-Industry alone decides nothing. "Health, so blue" is a lookup, and it gives every clinic the same site.
+The field sets the **range**, the project sets the **point in it**. Colors and imagery must be recognisable as this field or topic at a glance; "health, so the same blue as every clinic" stops too early, and a clinic in colors nobody links to health goes too far.
 
 ## A direction contains
 
@@ -17,14 +17,14 @@ Industry alone decides nothing. "Health, so blue" is a lookup, and it gives ever
 | --- | --- |
 | Idea | One sentence linking the project to the look |
 | Energy | Quiet, warm or vivid: how loud color, contrast and imagery are |
-| Layout | Grid, alignment, density, what dominates the first screen |
+| Composition | How the approved content is built: the first screen, the centerpiece, section builds, grounds, scale ([composition.md](composition.md)). Order and content stay as approved |
 | Type | Families, scale, weights |
 | Palette | 4 to 6 colors with roles |
 | Corners | Square, slight, soft or full, and where |
 | Depth | Flat, outlined, tonal or shadowed |
 | Imagery | Photo, illustration, data or type alone, and how it is treated. One main language per page: a cartoon room beside a stock photo looks like two sites |
 | Motion | Still, functional, expressive or immersive, and the main moment ([motion.md](motion.md)) |
-| Signature | The one element people will remember, and how the rest supports it |
+| Signature | The one element people will remember, made from the subject and useful to the visitor: the centerpiece. A photo with a veil, a font or a color does not count |
 
 The parts must agree: a sober ledger layout with candy colors and pill buttons is three directions at once.
 
@@ -54,6 +54,7 @@ Each is fine when the project gives a reason. None is fine as a default.
 - **Color**: purple-to-blue gradients; gradient text; cream background with a serif and terracotta; near-black with one neon accent; the poster set of saturated yellow, navy and red; whatever palette you reached for last time; a different accent per section.
 - **Type**: one word of the headline in italics or color; small spaced capitals above every heading; monospace for ordinary labels.
 - **Layout**: centered headline, two buttons, three feature cards, stats, testimonials, call to action; icon in a tinted rounded square above every heading; 01/02/03 on things with no order.
+- **The tidy template**, the most common one today: photo under a white or dark veil with a claim, two buttons and three small facts; every section opened by a heading, a gray line and tabs at the right; one near-white ground from top to bottom, cut by thin lines; a featured card beside a list; initials in circles for people; numbers in small squares; "→" after every link; navy with a serif to mean trust, teal or sage to mean care.
 - **Motion**: everything fades up on scroll; every card lifts on hover.
 - **Content**: emoji as icons; invented statistics, customers and quotes; copy that would fit any product ("Elevate your workflow"). Use real content, or mark placeholders clearly as placeholders.
 
@@ -63,9 +64,9 @@ Also run the tests marked **Test** in [principles.md](principles.md): the blur, 
 
 1. Squint. Is the most important thing the most visible?
 2. Name each corner, shadow, border and accent color on screen. What does it tell the user? Remove those with no answer.
-3. Do the colors sound like one palette? Is the energy the one you chose, or did it fade while building?
+3. Do the colors belong to this field or topic with the text hidden? Do they sound like one palette? Is the energy the one you chose, or did it fade while building?
 4. Read the text at size, in the real language. Are accents intact, line breaks sensible, tone right?
 5. Go through the AI tells. Which did you use, and what in the project justifies it?
-6. On a page meant to create desire, shrink the full screenshot to a thumbnail. Can you tell the sections apart, and does the subject look good enough to want? One background from top to bottom, or thin schematic drawings, means it is unfinished.
+6. On any page that must win someone over, quiet ones too, shrink the full screenshot to a thumbnail. Can you tell the sections apart, and does the subject look good enough to want? One background from top to bottom, or thin schematic drawings, means it is unfinished.
 7. At every width, is it designed or merely stacked? Run the check in [responsive.md](responsive.md).
-8. Is it still the direction the user approved?
+8. Is it still the wireframe and the direction the user approved?

@@ -198,6 +198,36 @@ export function structure(file, text, design = {}) {
   return warnings;
 }
 
+// ---------- names ----------
+
+// Vietnamese words typed without accents. Only pairs: single syllables ("an", "the", "to") are English words too.
+const VI_NAMES = new Set(("bai viet,bang gia,bao cao,binh luan,bo loc,bo suu,cai dat,cam ket,cam nhan,cau chuyen,cau hoi,chan trang,chi tiet,chinh sach,chung toi,cua hang,dang ky,dang nhap,dang xuat,danh gia,danh muc,danh sach,dat ban,dat hang,dat lich,dat mua,dau trang,dia chi,dich vu,dien thoai,doanh thu,doi tac,don hang,gia tien,giao hang,gio hang,gioi thieu,hinh anh,hoa don,hoc vien,khach hang,khoa hoc,kho hang,khuyen mai,lich hen,lich su,lien he,mau sac,mua hang,mua ngay,nguoi dung,nguon goc,nhan vien,noi dung,nut bam,phong kham,quan ly,quy trinh,san pham,sap xep,so luong,tai khoan,thanh ben,thanh toan,thong bao,thong ke,thong tin,thu vien,thuc don,tieu de,tim kiem,tin tuc,tong tien,trang chu,trang thai,tu van,tuyen dung,van chuyen,xem them").split(","));
+const VI_JOINED = new Set([...VI_NAMES].map((n) => n.replace(" ", "")).filter((n) => n.length >= 7));
+
+export function notEnglish(name) {
+  if (/(?![A-Za-z])\p{L}/u.test(name)) return true;
+  const words = name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  return words.some((w, i) => VI_JOINED.has(w) || VI_NAMES.has(`${w} ${words[i + 1]}`));
+}
+
+// Names the code gives to things: variables, functions, components, types, classes, custom properties. Not text or ids, which users can see.
+export function namesIn(file, text) {
+  const raw = text.split("\n"), found = [];
+  const word = "[\\p{L}_$][\\p{L}\\p{N}_$-]*";
+  const declared = new RegExp(`(?<![\\p{L}\\p{N}_.-])(?:const|let|var|function|class|interface|enum|type)\\s+([\\p{L}_$][\\p{L}\\p{N}_$]*)(?=\\s*[=(:<{;]|\\s+(?:extends|implements)\\b)`, "gu");
+  blankComments(text).split("\n").forEach((line, i) => {
+    if (/craft-ignore/.test(raw[i]) || (i > 0 && /craft-ignore/.test(raw[i - 1]))) return;
+    const names = [...line.matchAll(new RegExp(`(?<![\\p{L}\\p{N}_-])--(${word})\\s*:`, "gu"))].map((m) => m[1]);
+    if (STYLE.has(extname(file))) for (const m of line.replace(/url\([^)]*\)|(["']).*?\1/g, "").matchAll(new RegExp(`\\.(${word})`, "gu"))) names.push(m[1]);
+    else {
+      for (const m of line.matchAll(declared)) names.push(m[1]);
+      for (const m of line.matchAll(/\bclass(?:Name)?=["']([^"']*)["']/g)) names.push(...m[1].split(/\s+/));
+    }
+    for (const name of new Set(names)) found.push({ name, line: i + 1 });
+  });
+  return found;
+}
+
 // ---------- design ----------
 
 export function readDesign(markdown) {
@@ -295,6 +325,10 @@ function changedFiles(root, ref) {
   return [...new Set([...tracked, ...untracked])].filter((f) => !hidden(f)).map((f) => join(root, f));
 }
 
+function existedAt(root, ref, path) {
+  try { execFileSync("git", ["-C", root, "cat-file", "-e", `${ref}:./${path}`], { stdio: "ignore" }); return true; } catch { return false; }
+}
+
 // Line numbers added or edited since ref; null when the whole file is new.
 function changedLines(root, ref, file) {
   const git = (...a) => execFileSync("git", ["-C", root, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
@@ -368,9 +402,20 @@ async function main(argv) {
   errors.push(...fonts.errors.map((m) => `DESIGN.md  ${m}`));
   warnings.push(...fonts.warnings.map((m) => `DESIGN.md  ${m}`));
 
+  const ref = opt.since ?? "HEAD", allowed = new Set(design.allowedNames ?? []), judged = new Set();
   for (const f of targets) {
     const text = readFileSync(f, "utf8"), name = relative(root, f);
-    const touched = byLine ? changedLines(root, opt.since ?? "HEAD", f) : null;
+    const touched = byLine ? changedLines(root, ref, f) : null;
+    // Each new folder and file name once; folders the project already had are left alone.
+    if (!touched) name.split(sep).forEach((part, i, parts) => {
+      const path = parts.slice(0, i + 1).join("/");
+      if (judged.has(path)) return;
+      judged.add(path);
+      if (!notEnglish(part) || allowed.has(part) || (byLine && existedAt(root, ref, path))) return;
+      errors.push(`${path}  ${i < parts.length - 1 ? "folder" : "file"} name "${part}" is not English`);
+    });
+    for (const n of namesIn(name, text))
+      if ((!touched || touched.has(n.line)) && notEnglish(n.name) && !allowed.has(n.name)) errors.push(`${name}:${n.line}  name "${n.name}" is not English`);
     for (const item of scan(name, text, tokens)) {
       if (touched && !touched.has(item.line)) continue;
       const message = judge(item, design, tokenPaths.includes(f));

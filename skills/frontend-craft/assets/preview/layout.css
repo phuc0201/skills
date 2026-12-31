@@ -1,0 +1,19 @@
+/* Position and size only, for the wireframe. Phone first; no color, type or decoration here. Directions start from it and override it where they compose differently. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img, video, svg { display: block; max-width: 100%; }
+.wrap { width: min(100% - 2 * var(--margin, 16px), var(--content, 1200px)); margin-inline: auto; }
+.site-header { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.site-header strong { margin-inline-end: auto; }
+.menu-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+#menu { inset: 56px 0 auto; width: 100%; margin: 0; padding: 8px var(--margin, 16px) 16px; border: 0; }
+#menu a { display: flex; align-items: center; min-height: 48px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 20px; }
+.intro { display: grid; gap: 24px; padding-block: 32px; }
+
+@media (min-width: 600px) { :root { --margin: 32px; } .intro { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; } }
+@media (min-width: 1024px) {
+  .menu-button { display: none; }
+  #menu { display: flex; gap: 24px; position: static; width: auto; padding: 0; margin-inline-end: 16px; background: none; color: inherit; }
+}
+@media (min-width: 1024px) { :root { --margin: 48px; } .intro { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding-block: 64px; } }

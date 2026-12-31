@@ -1,6 +1,6 @@
 # Design principles
 
-Why designs work, with sources. Use these to **make** decisions and to judge them; references from other sites only show how someone else answered. Rules marked *(practice)* are professional convention, the rest come from the research or standard linked.
+Why designs work, with sources. Use these to **make** decisions and to judge them; references from other sites only show how someone else answered. For what to choose in flows, navigation, states and forms see [ux.md](ux.md); for the details of buttons, fields, tables and the rest, [components.md](components.md). Rules marked *(practice)* are professional convention, the rest come from the research or standard linked.
 
 ## 1. Familiar skeleton, distinctive flesh
 
