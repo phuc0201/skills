@@ -43,7 +43,7 @@ Work in OKLCH, where equal numbers look about equal. `node <this skill>/scripts/
 
 **Proportion decides the feeling** more than hue does:
 
-- **Quiet** (work, worry, hurry): ground 70, text and surfaces 25, accent 5. Quiet is not gray: a tinted ground can carry the feeling.
+- **Quiet** (work, worry, hurry): ground 70, text and surfaces 25, accent 5. Quiet is not gray or white: a tinted ground and at least one deep section carry the feeling.
 - **Warm or vivid** (when the visitor should crave): one or two strong colors own whole sections, with light sections between to rest. The button color appears on nothing else that large.
 
 ## 5. Check by number, then by eye

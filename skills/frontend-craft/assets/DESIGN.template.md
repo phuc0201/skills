@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | Energy | <quiet, warm or vivid> | |
 | Layout | <the approved section order, grid and content width> | |
+| Composition | <the centerpiece and what it does; for each section its build and ground> | |
 | Type | | |
 | Palette | <role: value, for each color, and proportions> | |
 | Corners | <square, slight, soft or full; where each radius is used> | |

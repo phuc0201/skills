@@ -49,7 +49,7 @@ function parseArgs(argv) {
   return options;
 }
 
-function findBrowser() {
+export function findBrowser() {
   const env = process.env;
   const windows = [env.PROGRAMFILES, env["PROGRAMFILES(X86)"], env.LOCALAPPDATA].filter(Boolean)
     .flatMap((root) => [join(root, "Google/Chrome/Application/chrome.exe"), join(root, "Microsoft/Edge/Application/msedge.exe")]);
@@ -109,7 +109,7 @@ function measure() {
   };
 }
 
-async function connect(profile) {
+export async function connect(profile) {
   const portFile = join(profile, "DevToolsActivePort");
   for (let i = 0; !(existsSync(portFile) && readFileSync(portFile, "utf8").includes("\n")); i++) {
     if (i > 300) throw new Error("The browser did not start.");
@@ -141,7 +141,7 @@ async function connect(profile) {
 }
 
 // Wakes lazy images and scroll-triggered content, then returns to the top. Runs inside the page.
-async function settle() {
+export async function settle() {
   const style = document.createElement("style");
   style.textContent = "html{scroll-behavior:auto!important}";
   document.head.append(style);
@@ -226,4 +226,4 @@ async function main() {
   }
 }
 
-main().then(() => process.exit(0), (error) => { console.error(error.message); process.exit(2); });
+if (process.argv[1]?.endsWith("shots.mjs")) main().then(() => process.exit(0), (error) => { console.error(error.message); process.exit(2); });

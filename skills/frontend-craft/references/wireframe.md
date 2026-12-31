@@ -27,7 +27,9 @@ Settle the layout in gray before any styling. Moving a box in a wireframe costs 
 
 - One grid for all sections: 12 columns on desktop, 8 on tablet, 4 on phone, with fixed gutters and margins. Text, pictures and controls start on its lines; two or three left edges per page.
 - A content width of about 1100 to 1280px for pages, full width for tools. A section leaves it on purpose or not at all.
-- Vary the shape and density of neighbouring sections because their content differs. Three sections in a row with the same layout read as filler.
+- Vary the shape and density of neighbouring sections because their content differs. Three sections in a row with the same layout read as filler, and so does heading, subtitle, tabs at the right on each of them.
+- **Mark the centerpiece** ([composition.md](composition.md)): the one section made from the subject that answers the main doubt. Give it the most room, and write in it what it does.
+- Fewer, fuller sections beat many thin ones. Something the user asked for that is minor (a blog, events) may be a strip or a page of its own.
 - Space between sections is clearly larger than inside them, and not identical everywhere: more before a change of subject.
 - **App screens**: navigation, then page title with its main action, then filters, then content. Fixed areas stay few, so that on a 768px-high laptop the content still gets most of the height.
 
@@ -55,8 +57,8 @@ Open `wireframe.html`: phone, tablet and desktop side by side. Capture it once w
 
 ## Ask
 
-Send the path and a screenshot, then in the user's language: the order of sections with the question each answers, what the phone does differently, what you left out and why, and any structural choice that is theirs. Say that color, type and pictures come next, so they judge only position, order and content.
+Send the path and a screenshot, then in the user's language: the order of sections with the question each answers, what the phone does differently, what you left out and why, and any structural choice that is theirs. Say that color, type, pictures and the exact composition of the first screen and centerpiece come next, so they judge what is there, in what order, and how the task runs.
 
 **Then stop.** Change the wireframe until they accept it. A request about color or style at this point is noted for the next step, not drawn.
 
-After approval the structure is fixed. If styling shows that a section does not work, change the wireframe and say so, rather than letting the styled version drift from it.
+After approval, **content, order and task are fixed; composition is not.** A direction may turn a list into a chart or a split into an overlap. Adding, dropping or moving a section goes back to the user.

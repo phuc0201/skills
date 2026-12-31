@@ -16,6 +16,10 @@ _Avoid_: Checkpoint, review, gate
 The gray drawing of a screen in its real words, at phone, tablet and desktop width, that settles position, order and content before styling.
 _Avoid_: Mockup, sketch, skeleton, low-fi
 
+**Centerpiece**:
+The section made from the subject's own world that answers the visitor's main doubt and that they can use or read; the signature of a **Design Direction**.
+_Avoid_: Hero, highlight, feature section
+
 **AI Tell**:
 A visual choice made by default rather than for the project, which makes the result recognisable as generated.
 _Avoid_: AI look, AI-ish, generic design

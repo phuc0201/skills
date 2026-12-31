@@ -4,7 +4,7 @@ Personal agent skills.
 
 | Skill | What it does |
 | --- | --- |
-| [frontend-craft](skills/frontend-craft/SKILL.md) | Designs and builds frontend that fits its project, on every screen size. Interviews you when the request is vague, agrees the layout in a gray wireframe first, then shows three design directions to choose from before coding, recommends the level of motion and the UI libraries that suit it, records the choice in `DESIGN.md`, and checks the code against it, English names included. For existing projects, it can package the current style so new screens match. |
+| [frontend-craft](skills/frontend-craft/SKILL.md) | Designs and builds frontend that fits its project, on every screen size. Interviews you when the request is vague, agrees the layout in a gray wireframe first, then shows three design directions to choose from before coding, recommends the level of motion and the UI libraries that suit it, measures whether the result looks templated, records the choice in `DESIGN.md`, and checks the code against it, English names included. For existing projects, it can package the current style so new screens match. |
 
 ## Install
 

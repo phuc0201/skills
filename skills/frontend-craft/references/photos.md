@@ -27,13 +27,13 @@ node <this skill>/scripts/photos.mjs get bat-trang-pottery/7 kiln-shelf --dir <p
 
 **Variants of one product** (three glazes, four sizes) need the same object, angle and light. Look for one maker's or one museum's series, or recolor a single photo and list it as a stand-in. A different object per color tells the customer the wrong thing.
 
-If nothing passes, use fewer photos, or draw. A weak photo drags the page down more than a missing one.
+**Use each photo once.** If nothing passes, use fewer photos, or draw. Never fill a slot with an unrelated one, such as equipment where a map belongs. A weak photo drags the page down more than a missing one.
 
 ## Use
 
 - Bring a mixed set together with one shared treatment: same ratio, same crop distance, a light common grade (`filter`, or a tinted overlay). Keep food, plants and skin in natural color.
 - Take the accent or background color from the main photo.
-- Text on a photo needs a calm area or a scrim, and still has to meet contrast at its lightest point.
+- Text on a photo needs a calm area or a light scrim, and still has to meet contrast at its lightest point. A scrim that hides the picture means choosing another ([composition.md](composition.md)).
 - Set `width`, `height` and useful `alt` text; load everything below the first screen lazily; keep each file under about 300 KB (`--width` sets the download size).
-- **Photos of strangers show a scene, not an identity.** Never give one a name, a job, a quote or a health condition. For staff and customers use a neutral placeholder (initials, a plain shape, a faceless drawing) and ask for real portraits.
+- **Photos of strangers show a scene, not an identity.** Never give one a name, a job, a quote or a health condition. For staff and customers without portraits, choose a build that needs none: their words, what they treat, their hours, set large as text. No circles with initials. Ask for real portraits in the report.
 - CC BY and CC BY-SA require visible credit: link a "Nguồn ảnh" line in the footer to the entries in `CREDITS.md`.

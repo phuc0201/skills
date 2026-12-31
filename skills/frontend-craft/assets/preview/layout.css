@@ -1,4 +1,4 @@
-/* Position and size only, shared by the wireframe and every direction. Phone first; no color, type or decoration here. */
+/* Position and size only, for the wireframe. Phone first; no color, type or decoration here. Directions start from it and override it where they compose differently. */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 img, video, svg { display: block; max-width: 100%; }
